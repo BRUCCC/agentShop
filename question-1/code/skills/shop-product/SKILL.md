@@ -3,6 +3,8 @@ name: shop-product
 description: 按商品 id 查看规格、库存和全部评论。顾客要比较规格、确认库存或阅读评论时使用。
 disable-model-invocation: true
 tool: get_product
+metadata:
+  internal: true
 ---
 
 # 查看商品

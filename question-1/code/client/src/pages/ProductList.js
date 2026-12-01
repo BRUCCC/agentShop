@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import { api, formatMoney } from "../api";
+import { productSwatch } from "../theme";
 import { useActor } from "../actor";
 
 const PAGE_SIZE = 20;
@@ -74,7 +75,7 @@ export default function ProductList() {
       <div className="grid">
         {(data?.items || []).map((product) => (
           <article className="card" key={product.id}>
-            <Link className="thumb" to={`/products/${product.id}`}>
+            <Link className="thumb" to={`/products/${product.id}`} style={{ background: productSwatch(product.id) }}>
               <span>{product.category}</span>
               {!product.sellable ? <em>售罄</em> : null}
             </Link>

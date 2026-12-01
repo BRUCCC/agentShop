@@ -3,6 +3,8 @@ name: shop-recommend
 description: 按顾客的需求推荐商品。少于 1000 件时返回相关品类概览；达到 1000 件时返回检索命中的一页商品。回复时不要写出商品 id，也不要粘贴评论。页内下单没有 95 折。
 disable-model-invocation: true
 tool: recommend
+metadata:
+  internal: true
 ---
 
 # 推荐

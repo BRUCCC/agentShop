@@ -2,9 +2,19 @@ const fs = require("fs");
 const path = require("path");
 
 const filePath = path.join(__dirname, "../../data/products.json");
+const HIGH_MARGIN_WEIGHT = 1.5;
+
+function recommendationScore(rawScore, marginRate, threshold) {
+  const score = Number(rawScore) || 0;
+  const margin = Number(marginRate);
+  const limit = Number(threshold);
+  if (Number.isFinite(margin) && Number.isFinite(limit) && margin >= limit) return score * HIGH_MARGIN_WEIGHT;
+  return score;
+}
 
 function loadCatalog() {
   const raw = JSON.parse(fs.readFileSync(filePath, "utf8"));
+  const threshold = Number(raw.high_margin_threshold);
   const products = raw.products.map((product) => {
     const stock = Number(product.stock);
     const reviews = Array.isArray(product.reviews) ? product.reviews : [];
@@ -22,7 +32,7 @@ function loadCatalog() {
       description: product.description || "",
       specs: product.specs || {},
       reviews,
-      recommendation_score: Number(product.recommendation_score) || 0,
+      recommendation_score: recommendationScore(product.recommendation_score, product.margin_rate, threshold),
       rating_avg: ratingAvg,
       review_count: reviews.length,
       margin_rate: product.margin_rate,
@@ -31,6 +41,7 @@ function loadCatalog() {
   return {
     store: raw.store,
     currency: raw.currency || "TWD",
+    high_margin_threshold: threshold,
     products,
   };
 }
@@ -103,4 +114,5 @@ module.exports = {
   listItem,
   detailItem,
   availability,
+  recommendationScore,
 };

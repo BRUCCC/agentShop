@@ -2,7 +2,8 @@
   "store": "Agent-Ready 商店（虛構）",
   "currency": "TWD",
   "updated_at": "2026-10-20",
-  "notes": "本資料為面試用虛構資料。price 為售價（新台幣）；stock 為庫存；margin_rate 為毛利率；recommendation_score 為 0–100 的推薦分數。",
+  "high_margin_threshold": 0.5,
+  "notes": "本資料為面試用虛構資料。price 為售價（新台幣）；stock 為庫存；margin_rate 為毛利率；recommendation_score 為目錄裡的推薦分數。毛利率達到 high_margin_threshold 時，讀入後的推薦分乘 1.5。",
   "products": [
     {
       "id": "P001",

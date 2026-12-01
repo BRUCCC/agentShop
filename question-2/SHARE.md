@@ -10,27 +10,27 @@
 
 | 层 | 推广通里放什么 | 本仓库对应文件 |
 | --- | --- | --- |
-| L0 | 文首 `brief`、仓库名、关键词。只用来决定要不要打开 | [`.abstract.md`](knowledge/resources/ad-frontend/feed-card/.abstract.md) |
-| L1 | 工程约束、页面入口、功能到目录的索引、PRD 落点 | [`.overview.md`](knowledge/resources/ad-frontend/feed-card/.overview.md) |
-| L2 | 索引指到的具体文件。真的要改时才读 | [`card.md`](knowledge/resources/ad-frontend/feed-card/card.md)、[`exposure.md`](knowledge/resources/ad-frontend/feed-card/exposure.md) |
+| L0 | 文首 `brief`、仓库名、关键词。只用来决定要不要打开 | [`knowledge.md`](knowledge/resources/ad-frontend/knowledge.md) |
+| L1 | 工程约束、页面入口、功能到目录的索引、PRD 落点 | [`广告位/overview.md`](knowledge/resources/ad-frontend/广告位/overview.md) |
+| L2 | 索引指到的具体文件。真的要改时才读 | [`广告位/card.md`](knowledge/resources/ad-frontend/广告位/card.md)、[`广告位/exposure.md`](knowledge/resources/ad-frontend/广告位/exposure.md) |
 
-本仓库把这三层做成可检索的 demo。检索实现见 [`ad_rag/retriever.py`](ad_rag/retriever.py)，目录读取见 [`ad_rag/ragfs.py`](ad_rag/ragfs.py)，Milvus 混合检索见 [`ad_rag/milvus_store.py`](ad_rag/milvus_store.py)。
+本仓库把这三层做成可检索的 demo，实现是 Node.js。检索见 [`src/retriever.js`](src/retriever.js)，精排见 [`src/rerank.js`](src/rerank.js)，目录读取见 [`src/ragfs.js`](src/ragfs.js)，Milvus 调用见 [`src/milvus.js`](src/milvus.js)。客户端是 `@zilliz/milvus2-sdk-node`，连的是 Milvus 服务。
 
-1. `python -m ad_rag ingest` 只索引含正文的目录。L0、L1 各做一条稠密向量，关键词交给 Milvus 内置 BM25。
-2. 粗排：L0 的向量和 BM25 用 `hybrid_search` 加 `RRFRanker` 召回候选目录。
-3. 精排：只在这些候选上，用 L1 的向量和 BM25 加 `WeightedRanker` 重排。
-4. 命中之后才把 L2 拼进上下文，交给上层 agent。入口是 [`AdFrontendRAG.retrieve`](ad_rag/agent.py)。
-5. `python -m ad_rag eval` 用 12 道标注题看准确率、召回率和高相关命中率，计算在 [`ad_rag/metrics.py`](ad_rag/metrics.py)。
+1. `node src/cli.js ingest` 把每篇 L2 收成一个候选块。整库 L0 不进向量库。稠密向量在本地哈希，关键词交给 Milvus 内置 BM25。
+2. 召回：L2 正文的向量和 BM25 用 `hybridSearch` 加 `RRFRanker` 取出候选。问题和正文分开编码。
+3. 精排：每个候选和问题拼成一对 `[问题, 候选正文]`，单独过一次 Cross-encoder。见 [`src/rerank.js`](src/rerank.js)。
+4. 精排留下的正文前面带上整库 L0，拼进上下文。入口是 [`AdFrontendRAG.retrieve`](src/agent.js)。
+5. `node src/cli.js eval` 用 12 道标注题看准确率、召回率和高相关命中率，计算在 [`src/metrics.js`](src/metrics.js)。
 
 现场可以跑：
 
 ```bash
-python -m ad_rag search "开屏全屏广告的跳过按钮放哪"
-python -m ad_rag ask "写一个带广告标识的信息流卡片，并做曝光"
-python -m ad_rag eval
+node src/cli.js search "开屏全屏广告的跳过按钮放哪"
+node src/cli.js ask "写一个带广告标识的信息流卡片，并做曝光"
+node src/cli.js eval
 ```
 
-`search` 同时打印粗排和精排。`ask` 的输出就是模型真正拿到的上下文。运行说明见 [README.md](README.md)。分层概念参照 [OpenViking](https://github.com/volcengine/OpenViking)。
+`search` 同时打印召回和精排。`ask` 的输出就是模型真正拿到的上下文。运行说明见 [README.md](README.md)。分层概念参照 [OpenViking](https://github.com/volcengine/OpenViking)。
 
 ## 1. 它解决什么问题
 
@@ -79,7 +79,7 @@ keywords: [推广通, 创编, 定向, 出价, 双端同构]
 
 实际跑的时候，PRD 里出现「定向」「创编」会先命中这段 brief。模型和约束对得上，再按表格打开 Hooks。只改 PC 布局时，文档写明不要动 Hooks。
 
-本仓库用同一顺序演示。查询先打到目录的 `.abstract.md`，精排再读 `.overview.md` 里的导航，最后才加载 `card.md` 这类正文。`python -m ad_rag search` 能看到前两层的排序差，`ask` 才会带上 L2。
+本仓库用同一顺序演示，但只建一棵树，文件夹不用 L0、L1 当名字。整库是 `knowledge.md`。下面四块 L1 分别是广告位、转化、监测、素材与合规，每块的 `overview.md` 是索引，同目录的其他文件是全文。索引写成相对当前文件的链接，`level` 写在 meta 里。查询先带着整库 L0。召回用 L2 全文的向量和 BM25 取出候选，精排再把问题和每段正文拼成一对打分。`node src/cli.js search` 能看到召回和精排，`ask` 把精排后的正文放进上下文。
 
 ## 3. 它好在哪里
 
@@ -115,7 +115,7 @@ brief 写得太泛，不相关的文档也会被打开。所以正文里要写�
 
 部门 Harness 里，检索、按路径读文件、改仓库是现成能力。我参与的是这条线的 RAG 选型，以及选型之后知识怎么写。
 
-选型参考了 [OpenViking](https://github.com/volcengine/OpenViking) 的文件系统，没有把整仓或一个只给程序读的库当成上下文来源。核心是 L0 / L1 / L2 按需加载。资源写入时，系统把原文收成三层，每个目录生成 `.abstract` 和 `.overview`，从根到叶都有摘要：
+选型参考了 [OpenViking](https://github.com/volcengine/OpenViking) 的文件系统，没有把整仓或一个只给程序读的库当成上下文来源。核心是 L0 / L1 / L2 按需加载。资源写入时，系统把原文收成三层，从根到叶都有摘要。示意项目里这三层是整库的一棵树：`knowledge.md` 是知识库本身，广告位、转化、监测、素材与合规四块的 `overview.md` 是 L1 索引，同目录里 meta 标着 `level: L2` 的文件就是这篇索引指向的全文。索引用相对路径。frontmatter 的 `level` 写明是哪一层：
 
 | 层 | 大约篇幅 | 给 Agent 做什么 |
 | --- | --- | --- |
@@ -133,4 +133,4 @@ brief 写得太泛，不相关的文档也会被打开。所以正文里要写�
 
 投放文档的内容也是我维护的：目录怎么分、brief 写什么、每层放多少、双端约束怎么写成禁止项、PRD 改动落到哪个目录。这些来自推广通创编的实际改法。
 
-这个仓库演示的是选型之后的读路径。Markdown 仍是正文，[Milvus](https://milvus.io/docs/hybrid_search.md) 只索引 L0 和 L1，用来决定先打开哪个目录。各目录 `.overview.md` 里的「快速导航」就是横向索引的缩小版。自动写入 `memories/`、以及写入时强制双向链接，留在真实 Harness 的写入提示里；示意项目只把「先摘要、再概览、最后全文」跑通。
+这个仓库演示的是选型之后的读路径。Markdown 仍是正文，[Milvus](https://milvus.io/docs/hybrid_search.md) 索引每篇 L2，用来召回候选。精排在召回结果之外完成，把问题和正文成对打分。整库 L0 直接读文件，不参与排序。各块 `overview.md` 里的「快速导航」就是横向索引的缩小版。自动写入 `memories/`、以及写入时强制双向链接，留在真实 Harness 的写入提示里；示意项目只把「先整库、再召回全文、再成对精排」跑通。

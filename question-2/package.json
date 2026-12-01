@@ -1,0 +1,14 @@
+{
+  "name": "ad-frontend-rag",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "ingest": "node src/cli.js ingest",
+    "search": "node src/cli.js search",
+    "ask": "node src/cli.js ask",
+    "eval": "node src/cli.js eval"
+  },
+  "dependencies": {
+    "@zilliz/milvus2-sdk-node": "2.6.4"
+  }
+}

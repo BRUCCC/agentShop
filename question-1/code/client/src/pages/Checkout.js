@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link, useParams, useSearchParams } from "react-router-dom";
 import { api, formatMoney } from "../api";
+import { productSwatch } from "../theme";
 import { useActor } from "../actor";
 
 function Money({ quote }) {
@@ -31,7 +32,7 @@ function Lines({ items }) {
   return (
     <ul className="checkout-lines">
       {items.map((item) => (
-        <li key={item.product_id}>
+        <li key={item.product_id} style={{ background: productSwatch(item.product_id) }}>
           <div>
             <strong>{item.name}</strong>
             <p className="meta">{item.product_id} · {formatMoney(item.unit_price)} × {item.quantity}</p>

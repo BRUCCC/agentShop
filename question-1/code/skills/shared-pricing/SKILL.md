@@ -4,6 +4,8 @@ description: >-
   计算本商店订单价格。在实现、修改或审查满额折扣、运费、AI 订单折扣时使用。
   网页和 agent 接口必须调用同一份价格实现。草稿完成前不要自动启用。
 disable-model-invocation: true
+metadata:
+  internal: true
 ---
 
 # 共用价格计算

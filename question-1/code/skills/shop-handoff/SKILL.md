@@ -3,6 +3,8 @@ name: shop-handoff
 description: 为当前这辆购物车锁库存 24 小时并给出确认页链接。顾客要保留商品、稍后在确认页付款时使用。这一步不下单。
 disable-model-invocation: true
 tool: create_handoff
+metadata:
+  internal: true
 ---
 
 # 建立交接

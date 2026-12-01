@@ -3,6 +3,8 @@ name: shop-place-order
 description: 对当前这辆购物车下单。只有顾客这一句明确要下单、结账或付款时使用。只说加入购物车时不要使用。
 disable-model-invocation: true
 tool: place_order
+metadata:
+  internal: true
 ---
 
 # 下单

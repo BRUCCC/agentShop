@@ -1,0 +1,16 @@
+{
+  "name": "agent-shop-cursor-plugins",
+  "owner": {
+    "name": "agent-shop"
+  },
+  "metadata": {
+    "description": "外部 agent 用的商店技能。命令转发同一组 JSON 接口。"
+  },
+  "plugins": [
+    {
+      "name": "agent-shop",
+      "source": "skills/agent-shop",
+      "description": "搜索、报价、加购和下单。金额只用命令返回值。"
+    }
+  ]
+}

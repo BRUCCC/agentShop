@@ -34,7 +34,7 @@
 
 ## 给 agent 用的接口
 
-用 JSON 接口加 skill，不建 MCP。
+用 JSON 接口加 skill。
 
 - [x] 商品读接口，标价来自 `data/products.json`
 - [x] 搜索商品

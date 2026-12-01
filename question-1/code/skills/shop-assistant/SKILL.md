@@ -2,13 +2,15 @@
 name: shop-assistant
 description: >-
   通过本商店的 JSON 接口购物。在搜索商品、查看规格和库存、报价、更新购物车、
-  用户明确要下单时使用。只说加入购物车时不要下单，不要使用 MCP。
+  用户明确要下单时使用。只说加入购物车时不要下单。
 disable-model-invocation: true
+metadata:
+  internal: true
 ---
 
 # 商店助理
 
-这是给 agent 的入口，用来代替 MCP。调用同一组 JSON 接口，不另写价格。
+这是给页内对话的入口。调用同一组 JSON 接口，不另写价格。
 
 ## 何时使用
 
@@ -34,7 +36,6 @@ disable-model-invocation: true
 
 ## 不要做
 
-- 不要建 MCP。
 - 不要把「加入购物车」当成下单。
 - 不要自己编价格、库存或评论。
 - 不要一次取回全部商品。

@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import { api, formatMoney } from "../api";
+import { productSwatch } from "../theme";
 import { useActor } from "../actor";
 
 export default function ProductDetail() {
@@ -46,7 +47,7 @@ export default function ProductDetail() {
     <article>
       <p className="crumb"><Link to="/">首页</Link> / {product.name}</p>
       <div className="detail">
-        <div className="detail-media"><span>{product.category}</span></div>
+        <div className="detail-media" style={{ background: productSwatch(product.id) }}><span>{product.category}</span></div>
         <div>
           <h1>{product.name}</h1>
           <p className="meta">{product.brand} · {product.id}</p>

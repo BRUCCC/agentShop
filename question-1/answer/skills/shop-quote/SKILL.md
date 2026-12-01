@@ -3,6 +3,8 @@ name: shop-quote
 description: 按商品 id 和数量报价。金额只用工具返回值。普通访问按人类价格，没有 95 折。浏览器带有 AI 下单标识时，按返回的 agent 金额回复。顾客询问应付金额时使用。报价不改购物车，也不锁库存。
 disable-model-invocation: true
 tool: quote
+metadata:
+  internal: true
 ---
 
 # 报价

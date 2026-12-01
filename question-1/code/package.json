@@ -4,7 +4,11 @@
   "scripts": {
     "dev": "node server/index.js",
     "start": "node server/index.js",
-    "test": "node --test src/domain/pricing.test.js src/domain/rag.test.js src/domain/recommend.test.js src/domain/channel.test.js"
+    "test": "node --test src/domain/pricing.test.js src/domain/rag.test.js src/domain/recommend.test.js src/domain/channel.test.js src/cli.test.js",
+    "agent-shop": "node skills/agent-shop/scripts/agent-shop.js"
+  },
+  "bin": {
+    "agent-shop": "skills/agent-shop/scripts/agent-shop.js"
   },
   "dependencies": {
     "@babel/core": "^7.29.13",

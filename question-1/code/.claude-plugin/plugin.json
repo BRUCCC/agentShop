@@ -1,0 +1,9 @@
+{
+  "name": "agent-shop",
+  "displayName": "Agent Shop",
+  "description": "用 agent-shop 命令连接商店：搜索、报价、加购和下单。",
+  "version": "1.0.0",
+  "homepage": "./skills/agent-shop/SKILL.md",
+  "license": "UNLICENSED",
+  "keywords": ["shop", "agent", "cart", "checkout"]
+}

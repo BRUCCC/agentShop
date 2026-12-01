@@ -3,6 +3,8 @@ name: shop-search
 description: 按名称、品牌、分类和是否有货搜索本商店商品。顾客要找商品、比较若干候选时使用。默认 8 笔，最多 20 笔。
 disable-model-invocation: true
 tool: search_products
+metadata:
+  internal: true
 ---
 
 # 搜索商品

@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { api, formatMoney } from "../api";
+import { productSwatch } from "../theme";
 import { useActor } from "../actor";
 
 export default function Cart() {
@@ -91,7 +92,7 @@ export default function Cart() {
           </li>
         ) : null}
         {cart.items.map((item) => (
-          <li key={item.product_id}>
+          <li key={item.product_id} style={{ background: productSwatch(item.product_id) }}>
             <div className="pick">
               <input
                 className="check"
@@ -126,16 +127,13 @@ export default function Cart() {
         <div className="summary">
           <p>标价合计 {quote ? formatMoney(quote.subtotal) : "请选择要结账的商品"}</p>
           {quote ? <p>优惠 {formatMoney(quote.discount)}</p> : null}
+          {quote ? <p>运费 {formatMoney(quote.shipping_fee)}</p> : null}
           {quote?.offers ? (
             <p className="offer">
               {quote.offers.discount_qualified
                 ? `已满 ${formatMoney(quote.offers.discount_threshold)}，可减 ${formatMoney(quote.offers.discount_amount)}`
                 : `差 ${formatMoney(quote.offers.discount_gap)} 可享折扣`}
-            </p>
-          ) : null}
-          {quote ? <p>运费 {formatMoney(quote.shipping_fee)}</p> : null}
-          {quote?.offers ? (
-            <p className="offer">
+              <span> · </span>
               {quote.offers.shipping_qualified
                 ? `已满 ${formatMoney(quote.offers.shipping_threshold)}，免运费`
                 : `差 ${formatMoney(quote.offers.shipping_gap)} 可免运费`}

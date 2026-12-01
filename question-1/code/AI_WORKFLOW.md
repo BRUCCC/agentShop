@@ -10,13 +10,13 @@
 
 - API key 不写进代码、`.env` 或笔记。对话栏每次由人填写。
 - 不加分题里的福袋、开卖时间和并发抢购。
-- 不把毛利率乘进推荐分，也不在响应里返回毛利率。
+- 响应不返回毛利率。高毛利只按目录里的阈值计入推荐分。
 
 ## Harness 怎么约束
 
 约束放在仓库里，不依赖某一次对话还记不记得。
 
-- `AGENTS.md` 规定实现顺序、价格只有一份、加购不下单、不建 MCP。
+- `AGENTS.md` 规定实现顺序、价格只有一份、加购不下单。
 - `src/domain/pricing.js` 是唯一的价格实现。网页和接口都不能另写一套。
 - 仓库根目录的 `.github/workflows/test.yml` 会在 `question-1/code` 里启动 `npm start`，再由 `scripts/verify-pricing.js` 核对报价。公式被改错时，推送过不了。GitHub 只读取仓库根目录的 workflow。
 - `skills/shop-quote/SKILL.md` 约束对话栏怎么解释应付金额。服务启动时读进系统提示，模型不能另算价格。

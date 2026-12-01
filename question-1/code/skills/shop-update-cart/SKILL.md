@@ -3,6 +3,8 @@ name: shop-update-cart
 description: 修改和网页共用的那一辆购物车。顾客要求加入、删除或改数量时使用。只说加入购物车时只改购物车，不下单。
 disable-model-invocation: true
 tool: update_cart
+metadata:
+  internal: true
 ---
 
 # 更新购物车

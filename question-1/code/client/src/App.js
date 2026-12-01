@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { Link, Route, Routes, useLocation, useNavigate } from "react-router-dom";
 import { api } from "./api";
 import { ActorContext, syncActor } from "./actor";
+import { THEMES, applyTheme, readTheme } from "./theme";
 import ProductList from "./pages/ProductList";
 import ProductDetail from "./pages/ProductDetail";
 import Cart from "./pages/Cart";
@@ -15,6 +16,7 @@ export default function App() {
   const [query, setQuery] = useState("");
   const [actor, setActor] = useState("human");
   const [chatOpen, setChatOpen] = useState(() => window.matchMedia("(min-width: 901px)").matches);
+  const [theme, setTheme] = useState(readTheme);
 
   useEffect(() => {
     syncActor().then(setActor).catch(() => setActor("human"));
@@ -29,6 +31,11 @@ export default function App() {
     const params = new URLSearchParams();
     if (query.trim()) params.set("q", query.trim());
     navigate(`/${params.toString() ? `?${params}` : ""}`);
+  }
+
+  function cycleTheme() {
+    const index = THEMES.findIndex((item) => item.id === theme);
+    setTheme(applyTheme(THEMES[(index + 1) % THEMES.length].id));
   }
 
   return (
@@ -54,6 +61,15 @@ export default function App() {
           </Link>
           <button type="button" className="chat-toggle" onClick={() => setChatOpen((value) => !value)}>
             对话
+          </button>
+          <button
+            type="button"
+            className="theme-switch"
+            onClick={cycleTheme}
+            aria-label={`换主题色，当前${THEMES.find((item) => item.id === theme)?.label || ""}`}
+          >
+            <span className="theme-dot" aria-hidden="true" />
+            主题
           </button>
         </div>
       </header>

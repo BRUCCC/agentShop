@@ -29,14 +29,17 @@ npm test
 
 ## Agent 怎么连
 
-两种方式，价格规则相同。普通打开网页是人类订单，没有 95 折。
+三种方式，价格规则相同。普通打开网页是人类订单，没有 95 折。
 
 | 方式 | 入口 | 谁算 AI 下单 |
 | --- | --- | --- |
-| 有文档的 JSON API | `../code/docs/external-agent-api.md`，基地址 `http://localhost:3000` | `POST /api/carts` 时 `channel` 为 `agent`。调用方自己保存 `cart_id`，不使用浏览器 cookie |
+| 可安装的 skill 和命令 | `../code/skills/agent-shop/SKILL.md`。在 `../code` 里执行 `node skills/agent-shop/scripts/agent-shop.js`，也可 `npx agent-shop` | `cart create` 和 `quote` 默认 `channel` 为 `agent`。调用方自己保存 `cart_id` |
+| 同一组 JSON API | `../code/docs/external-agent-api.md`，基地址 `http://localhost:3000` | `POST /api/carts` 时 `channel` 为 `agent`。调用方自己保存 `cart_id`，不使用浏览器 cookie |
 | 本机打开页面 | http://localhost:3000/?as=agent | 浏览器写入 AI 下单标识。这辆车的报价、确认页和页内对话按 95 折。打开 `/?as=human` 恢复人类价 |
 
-不建 MCP。加购和下单只认商品 id。P001 和 P002 同名，不能互换。
+外部 agent 在 `../code` 里执行 `npx skills add .`，默认只会装上 `agent-shop`。`skills/shop-*` 是页内对话的工具说明，标了 `metadata.internal`，不会当作对外技能安装。
+
+加购和下单只认商品 id。P001 和 P002 同名，不能互换。
 
 ## 缴交文件
 
